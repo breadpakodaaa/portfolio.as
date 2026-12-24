@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light;
+  --sky: #b9e5f5;
+  --ink: #17141e;
+  --paper: #fff8f5;
+  --page-gutter: clamp(1.25rem, 6.5vw, 5.5rem);
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--sky);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; }
+
+.hero {
+  min-height: 100svh;
+  padding: 2rem var(--page-gutter) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.hero-art { position: relative; display: grid; place-items: center; flex: 1; min-height: 54vh; padding-top: 3vh; isolation: isolate; }
+.hero-art h1 {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(5.4rem, 22vw, 20rem);
+  line-height: .72;
+  letter-spacing: -.105em;
+  font-weight: 800;
+  transform: translateX(-.045em);
+  opacity: 0;
+  animation: title-arrive 700ms cubic-bezier(.2,.75,.25,1) 250ms forwards;
+}
+.signature {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 52%;
+  display: block;
+  width: clamp(17rem, 43vw, 38rem);
+  height: auto;
+  max-height: 24vh;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  clip-path: inset(0 100% 0 0);
+  animation: signature-write 1.8s cubic-bezier(.45,0,.2,1) 1.05s forwards;
+}
+.sparkle { position: absolute; z-index: 2; width: clamp(2.6rem, 5vw, 4.8rem); aspect-ratio: 1; pointer-events: none; opacity: 0; animation: sparkle-arrive 550ms cubic-bezier(.2,.8,.2,1) forwards; }
+.sparkle::before, .sparkle::after { content: ""; position: absolute; inset: 0; background: var(--paper); clip-path: polygon(50% 0, 56% 42%, 100% 50%, 56% 58%, 50% 100%, 44% 58%, 0 50%, 44% 42%); }
+.sparkle::after { transform: rotate(45deg) scale(.58); opacity: .8; }
+.sparkle--one { top: 8%; left: 6%; animation-delay: 2.9s; }
+.sparkle--two { top: 0; right: 20%; width: clamp(4rem, 8vw, 7rem); animation-delay: 3.1s; }
+.sparkle--three { bottom: 8%; left: 27%; width: clamp(3rem, 6vw, 5.2rem); animation-delay: 3.3s; }
+.sparkle--four { bottom: 2%; right: 34%; width: clamp(2.2rem, 4vw, 3.4rem); animation-delay: 3.5s; }
+.sparkle--small { width: clamp(.45rem, 1vw, .85rem); }
+.sparkle--small::after { display: none; }
+.sparkle--five { top: 27%; left: 18%; animation-delay: 3.65s; }
+.sparkle--six { top: 22%; right: 11%; animation-delay: 3.8s; }
+.sparkle--seven { bottom: 27%; right: 16%; animation-delay: 3.95s; }
+
+.socials { display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 7vw, 7rem); width: min(100%, 78rem); margin-inline: auto; }
+.social-link { display: inline-flex; align-items: center; gap: .85rem; text-decoration: none; font-size: .88rem; }
+.social-icon-image { display: block; width: 2.6rem; height: 2.6rem; object-fit: contain; flex: 0 0 auto; transition: transform 180ms ease; }
+.social-icon-image--invert { filter: invert(1); }
+.social-link:hover .social-icon-image, .social-link:focus-visible .social-icon-image { transform: translateY(-3px); }
+
+@keyframes title-arrive {
+  from { opacity: 0; transform: translateX(-.045em) translateY(1rem) scale(.96); }
+  to { opacity: 1; transform: translateX(-.045em) translateY(0) scale(1); }
+}
+@keyframes signature-write {
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes sparkle-arrive {
+  0% { opacity: 0; transform: scale(.45) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.next-section { min-height: 55vh; padding: 6rem var(--page-gutter); background: var(--paper); }
+.next-section--work { background: var(--sky); }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
+.next-section h2 { max-width: 14ch; margin: 1rem 0; font-size: clamp(2.5rem, 7vw, 6rem); line-height: .98; letter-spacing: -.07em; }
+.next-section > p:last-child { max-width: 38rem; line-height: 1.6; }
+
+@media (max-width: 600px) {
+  .hero { min-height: 92svh; padding-top: 1.5rem; padding-bottom: 1.75rem; }
+  .hero-art { min-height: 48vh; }
+  .hero-art h1 { font-size: clamp(4.2rem, 22vw, 8rem); }
+  .signature { width: min(72vw, 25rem); max-height: 18vh; }
+  .socials { justify-content: space-between; gap: 1.1rem .7rem; }
+  .social-link { font-size: .78rem; }
+  .social-icon-image { width: 2.15rem; height: 2.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; }
+}
